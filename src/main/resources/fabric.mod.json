@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "instance-file-sync",
+  "version": "${version}",
+  "name": "Instance File Sync",
+  "description": "Syncs user-selected Minecraft instance files (configs, options, saves, etc.) with Google Drive across devices.",
+  "authors": [
+    "Instance File Sync Contributors"
+  ],
+  "license": "MIT",
+  "icon": "assets/instance-file-sync/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.instancesync.fabric.InstanceSyncClient"
+    ],
+    "modmenu": [
+      "com.instancesync.fabric.ui.ModMenuIntegration"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*",
+    "yet_another_config_lib_v3": ">=3.9.0"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
