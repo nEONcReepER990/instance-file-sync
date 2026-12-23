@@ -144,18 +144,24 @@ public class OAuthManager {
             throw new AuthException("Not connected to Google Drive. Please connect your account in Settings.");
         }
 
-        String clientId = credentials.clientId != null && !credentials.clientId.isBlank()
-                ? credentials.clientId
-                : resolveClientId(settings);
-        String clientSecret = credentials.clientSecret != null && !credentials.clientSecret.isBlank()
-                ? credentials.clientSecret
-                : resolveClientSecret(settings);
+        // The Client ID/Secret typed in Settings win over the ones saved at connect time.
+        String settingsClientId = settings != null && settings.customOAuthClientId != null
+                ? settings.customOAuthClientId.trim() : "";
+        String settingsClientSecret = settings != null && settings.customOAuthClientSecret != null
+                ? settings.customOAuthClientSecret.trim() : "";
+        String savedClientId = credentials.clientId != null ? credentials.clientId.trim() : "";
+        String savedClientSecret = credentials.clientSecret != null ? credentials.clientSecret.trim() : "";
+        String clientId = !settingsClientId.isEmpty() ? settingsClientId
+                : (!savedClientId.isEmpty() ? savedClientId : resolveClientId(settings));
+        String clientSecret = !settingsClientSecret.isEmpty() ? settingsClientSecret
+                : (!savedClientSecret.isEmpty() ? savedClientSecret : resolveClientSecret(settings));
 
         if (clientId == null || clientId.isBlank()) {
             throw new AuthException("Missing OAuth Client ID for token refresh.");
         }
+        boolean clientChanged = !savedClientId.isEmpty() && !clientId.equals(savedClientId);
 
-        OAuthCredentials refreshed = refreshAccessToken(clientId.trim(), clientSecret != null ? clientSecret.trim() : "", credentials.refreshToken);
+        OAuthCredentials refreshed = refreshAccessToken(clientId, clientSecret, credentials.refreshToken, clientChanged);
         if (refreshed.accountEmail == null || refreshed.accountEmail.isBlank()) {
             refreshed.accountEmail = credentials.accountEmail;
         }
@@ -181,11 +187,7 @@ public class OAuthManager {
                 // Local cleanup still proceeds even if offline
             }
         }
-        this.credentials = new OAuthCredentials();
-        try {
-            Files.deleteIfExists(getCredentialsPath());
-        } catch (IOException ignored) {
-        }
+        clearStoredCredentials();
     }
 
     private OAuthCredentials exchangeCode(String clientId, String clientSecret, String code, String codeVerifier, String redirectUri)
@@ -217,7 +219,7 @@ public class OAuthManager {
         return creds;
     }
 
-    private OAuthCredentials refreshAccessToken(String clientId, String clientSecret, String refreshToken) throws AuthException {
+    private OAuthCredentials refreshAccessToken(String clientId, String clientSecret, String refreshToken, boolean clientChanged) throws AuthException {
         try {
             StringBuilder form = new StringBuilder()
                     .append("client_id=").append(urlEncode(clientId))
@@ -237,9 +239,25 @@ public class OAuthManager {
             creds.expiresAtEpochSeconds = Instant.now().getEpochSecond() + expiresIn;
             return creds;
         } catch (AuthException e) {
+            String msg = e.getMessage() != null ? e.getMessage().toLowerCase() : "";
+            boolean tokenDead = msg.contains("invalid_grant") || msg.contains("unauthorized_client")
+                    || msg.contains("deleted") || msg.contains("invalid_client");
+            if (tokenDead && clientChanged) {
+                // The saved token belongs to the old OAuth client. Drop it so the user can sign in again.
+                clearStoredCredentials();
+                throw new AuthException("Google rejected the saved login for the new OAuth Client. Open the Sync Manager and click Connect to sign in again.");
+            }
             throw e;
         } catch (Exception e) {
             throw new AuthException("Failed to refresh Google access token: " + e.getMessage(), e);
+        }
+    }
+
+    private synchronized void clearStoredCredentials() {
+        this.credentials = new OAuthCredentials();
+        try {
+            Files.deleteIfExists(getCredentialsPath());
+        } catch (IOException ignored) {
         }
     }
 
