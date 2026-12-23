@@ -155,8 +155,8 @@ public class StagedFilesScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
         guiGraphics.centeredText(this.font, this.title, this.width / 2, 8, 0xFFFFFF);
         guiGraphics.centeredText(this.font, Component.literal(WARNING), this.width / 2, 22, 0xFFAA55);
         if (!statusMessage.isEmpty()) {

@@ -1,6 +1,6 @@
 # Instance File Sync — Step-by-Step Setup Guide
 
-This guide walks you through everything needed to sync Minecraft instance files (`config/`, `options.txt`, `servers.dat`, saves, resource packs, etc.) to Google Drive and across multiple devices using **Minecraft 26.3** and **Fabric Loader 0.20.1**.
+This guide walks you through everything needed to sync Minecraft instance files (`config/`, `options.txt`, `servers.dat`, saves, resource packs, etc.) to Google Drive and across multiple devices using **Minecraft 26.4** and **Fabric Loader 0.20.1**.
 
 ---
 
@@ -36,13 +36,13 @@ This guide walks you through everything needed to sync Minecraft instance files 
 ## Step 2: Install the Mod on Device A
 
 1. Ensure your Minecraft instance uses:
-   - **Minecraft**: `26.3`
+   - **Minecraft**: `26.4`
    - **Fabric Loader**: `0.20.1`
    - **Java**: `25`
 2. Place these mods into your instance's `mods/` folder:
-   - **Fabric API** (for `26.3`)
-   - **YetAnotherConfigLib (YACL)** (for `26.3` Fabric)
-   - `instance-file-sync-1.0.0.jar` (from `build/libs/instance-file-sync-1.0.0.jar`)
+   - **Fabric API** (for `26.4`)
+   - **YetAnotherConfigLib (YACL)** (for `26.4` Fabric)
+   - `instance-file-sync-1.0.1.jar` (from `build/libs/instance-file-sync-1.0.1.jar`)
    - *(Optional)* **Mod Menu**
 3. Launch Minecraft.
 
@@ -74,7 +74,7 @@ This guide walks you through everything needed to sync Minecraft instance files 
 
 ## Step 4: Set Up Device B (Second PC / Laptop)
 
-1. Install the same **Minecraft 26.3**, **Fabric Loader 0.20.1**, **Fabric API**, **YACL**, and `instance-file-sync-1.0.0.jar` on Device B.
+1. Install the same **Minecraft 26.4**, **Fabric Loader 0.20.1**, **Fabric API**, **YACL**, and `instance-file-sync-1.0.1.jar` on Device B.
 2. Launch Minecraft and open **⚙** → **Sync Manager**.
 3. If you used a custom Client ID/Secret on Device A, enter the **exact same Client ID/Secret** in **Settings (YACL) → Google Drive & OAuth** on Device B.
 4. Click **Connect Google Drive**, log in with the **same Google account**, and **check the Google Drive permission box** on the consent screen before clicking **Continue**.

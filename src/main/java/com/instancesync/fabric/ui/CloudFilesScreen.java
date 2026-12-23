@@ -156,8 +156,8 @@ public class CloudFilesScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
         guiGraphics.centeredText(this.font, this.title, this.width / 2, 10, 0xFFFFFF);
         if (!statusMessage.isEmpty()) {
             guiGraphics.centeredText(this.font, Component.literal(statusMessage), this.width / 2, 26, 0xFFCC66);
