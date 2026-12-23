@@ -17,7 +17,7 @@ import java.util.List;
 /**
  * Lists files waiting in {@code <instance>/.instance-sync} and lets the user apply them.
  */
-public class StagedFilesScreen extends Screen {
+public class StagedFilesScreen extends SyncScreen {
     private static final String WARNING = "Close Minecraft before you apply files. Configs loaded now stay in memory until restart.";
 
     private final Screen parent;
@@ -155,8 +155,7 @@ public class StagedFilesScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
-        super.extractRenderState(guiGraphics);
+    protected void renderContent(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.centeredText(this.font, this.title, this.width / 2, 8, 0xFFFFFF);
         guiGraphics.centeredText(this.font, Component.literal(WARNING), this.width / 2, 22, 0xFFAA55);
         if (!statusMessage.isEmpty()) {

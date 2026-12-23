@@ -21,7 +21,7 @@ import java.util.stream.Stream;
 /**
  * Interactive browser for selecting files and directories inside the Minecraft instance to sync.
  */
-public class FilePickerScreen extends Screen {
+public class FilePickerScreen extends SyncScreen {
     private static final int ROW_HEIGHT = 22;
 
     private final Screen parent;
@@ -223,8 +223,7 @@ public class FilePickerScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
-        super.extractRenderState(guiGraphics);
+    protected void renderContent(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.centeredText(this.font, this.title, this.width / 2, 6, 0xFFFFFF);
         String relDir = currentDir.equals(instanceRoot)
                 ? "<instance root>"

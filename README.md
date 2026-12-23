@@ -1,6 +1,6 @@
 # Instance File Sync
 
-**Instance File Sync** is a client-side Fabric mod for **Minecraft 26.4** (**Fabric Loader 0.20.1**, **Java 25**) that backs up and synchronizes user-selected files and folders from a Minecraft instance to **Google Drive**, keeping them in sync across multiple devices logged into the same Google account.
+**Instance File Sync** is a client-side Fabric mod for **Minecraft 26.3 and 26.4** (**Fabric Loader 0.20.1**, **Java 25**) that backs up and synchronizes user-selected files and folders from a Minecraft instance to **Google Drive**, keeping them in sync across multiple devices logged into the same Google account.
 
 ---
 
@@ -25,12 +25,12 @@
 
 ## Requirements
 
-- **Minecraft**: `26.4`
+- **Minecraft**: `26.3` or `26.4`
 - **Fabric Loader**: `0.20.1` or newer
 - **Java**: `25`
 - **Dependencies**:
-  - [Fabric API](https://modrinth.com/mod/fabric-api) (for `26.4`)
-  - [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/yacl) (`3.9.0+` for `26.4`)
+  - [Fabric API](https://modrinth.com/mod/fabric-api) (the build for your Minecraft version: `0.170.0+26.3` for 26.3, `0.170.1+26.4.1` for 26.4)
+  - [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/yacl) (`3.9.12` build for your Minecraft version: `3.9.12+26.3-fabric` or `3.9.12+26.4-fabric`)
   - *(Optional)* [Mod Menu](https://modrinth.com/mod/modmenu)
 
 ---

@@ -22,7 +22,7 @@ import java.util.concurrent.CompletableFuture;
  * Main hub screen for connecting Google Drive, choosing Drive destination & instance files,
  * triggering manual sync, and viewing sync logs.
  */
-public class SyncManagerScreen extends Screen {
+public class SyncManagerScreen extends SyncScreen {
     private final Screen parent;
     private final List<String> logLines = new ArrayList<>();
 
@@ -245,8 +245,7 @@ public class SyncManagerScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
-        super.extractRenderState(guiGraphics);
+    protected void renderContent(GuiGraphicsExtractor guiGraphics) {
 
         SyncService service = SyncService.get();
         SyncSettings settings = service.getSettings();

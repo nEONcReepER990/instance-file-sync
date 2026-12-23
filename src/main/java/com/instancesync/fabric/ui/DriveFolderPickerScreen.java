@@ -19,7 +19,7 @@ import java.util.concurrent.CompletableFuture;
 /**
  * Interactive Google Drive folder browser allowing the user to pick where synced files are stored.
  */
-public class DriveFolderPickerScreen extends Screen {
+public class DriveFolderPickerScreen extends SyncScreen {
     private record FolderCrumb(String id, String name) {
     }
 
@@ -206,8 +206,7 @@ public class DriveFolderPickerScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
-        super.extractRenderState(guiGraphics);
+    protected void renderContent(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.centeredText(this.font, this.title, this.width / 2, 8, 0xFFFFFF);
         guiGraphics.centeredText(this.font, Component.literal(buildPathDisplay()), this.width / 2, 32, 0xCCCCCC);
         if (!statusMessage.isEmpty()) {

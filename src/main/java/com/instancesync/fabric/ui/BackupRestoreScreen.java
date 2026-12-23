@@ -16,7 +16,7 @@ import java.util.List;
 /**
  * Lists local pre-overwrite backups and lets the user restore any snapshot.
  */
-public class BackupRestoreScreen extends Screen {
+public class BackupRestoreScreen extends SyncScreen {
     private final Screen parent;
     private final List<BackupEntry> backups = new ArrayList<>();
     private int scrollOffset = 0;
@@ -100,8 +100,7 @@ public class BackupRestoreScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
-        super.extractRenderState(guiGraphics);
+    protected void renderContent(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.centeredText(this.font, this.title, this.width / 2, 10, 0xFFFFFF);
         if (!statusMessage.isEmpty()) {
             guiGraphics.centeredText(this.font, Component.literal(statusMessage), this.width / 2, 24, 0xFFCC66);

@@ -17,7 +17,7 @@ import java.util.List;
  * Lists files currently tracked in the active Google Drive profile's {@code manifest.json}
  * and allows explicit Safe-Mode removal from cloud storage.
  */
-public class CloudFilesScreen extends Screen {
+public class CloudFilesScreen extends SyncScreen {
     private final Screen parent;
     private final List<ManifestEntry> cloudEntries = new ArrayList<>();
     private int scrollOffset = 0;
@@ -156,8 +156,7 @@ public class CloudFilesScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
-        super.extractRenderState(guiGraphics);
+    protected void renderContent(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.centeredText(this.font, this.title, this.width / 2, 10, 0xFFFFFF);
         if (!statusMessage.isEmpty()) {
             guiGraphics.centeredText(this.font, Component.literal(statusMessage), this.width / 2, 26, 0xFFCC66);
